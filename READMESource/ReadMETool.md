@@ -102,7 +102,7 @@ sourmash   [4.8.3]
 R Packages:
     optpars  [1.8.2]
 ```
-- **MetaK-Lytic**
+- **MetaK-Temperate**
 ```
 Python Packages:
     tensorflow    [2.15.0]

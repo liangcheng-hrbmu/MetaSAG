@@ -1,7 +1,7 @@
 # MetaSAG Usage 
-## Step 11. MetaK-Lytic
+## Step 11. MetaK_Temperate
 
-This is an algorithm for predicting the lysis ability of bacteriophages based on 31-mer sequence data
+This is an algorithm for predicting the lifestyle of bacteriophages based on 31-mer sequence data
 
 ## 1. art-illumina 
 
@@ -25,12 +25,12 @@ Obtain the sequence features in the.npy format
 k_mer_union.py
 ```
 
-## 4. Make predictions using MetaK_Lytic
+## 4. Make predictions using MetaK_Temperate
 
 ```bash
-MetaK_Lytic.py --mode train --temperate-file temperate_phgaes_features.npy --lytic-file lytic_phages_features.npy
+MetaK_Temperate.py --mode train --temperate-file temperate_phages_features.npy --lytic-file lytic_phages_features.npy
 
-MetaK_Lytic.py --mode test --temperate-file ./temperate_features.npy --lytic-file ./lytic_features.npy
+MetaK_Temperate.py --mode test --temperate-file ./temperate_features.npy --lytic-file ./lytic_features.npy
 ```
 
 ## 5. pre-trained model
