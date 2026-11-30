@@ -43,7 +43,7 @@ We offer **MetaSAG**, a comprehensive integrated tool that can parse microbial S
   - Species- and strain-level streamlined downstream functional analysis (phylogenetic tree, SNP classification strain and evolution analysis, HGT level gene transfer)
   - According to Uniref90 features and using [**HuMann3 Tool**][HuMann3], the designated cells are clustered, and the similarity between
     cell clusters is analyzed from the functional point of view.
-  - Phage lytic ability prediction (MetaK-Lytic).
+  - Phage lifestyle prediction (MetaK-Temperate).
 
    [MetaPhlAn4]: https://github.com/biobakery/MetaPhlAn
    [HuMann3]: https://github.com/biobakery/humann
@@ -107,7 +107,7 @@ Please note that the example dataset is intentionally small and is mainly intend
 -  [**Step 8. Horizontal Gene Transfer**](READMESource/READMEUsage8.md)
 -  [**Step 9. HUMAnN Path**](READMESource/READMEUsage9.md)
 -  [**Step 10. SGB Strain Evolution Analysis Function**](READMESource/READMEUsage10.md)
--  [**Step 11. MetaK-Lytic**](READMESource/READMEUsage11.md)
+-  [**Step 11. MetaK-Temperate**](READMESource/READMEUsage11.md)
 
 
 

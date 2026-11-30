@@ -27,7 +27,7 @@ setup(
     scripts=[
         'MetaSAG/k-mer.py',
         'MetaSAG/k_mer_union.py',
-        'MetaSAG/MetaK_Lytic.py',
+        'MetaSAG/MetaK_Temperate.py',
         'MetaSAG/phage_predictor.py',
         'MetaSAG/strain_analysis_multi_sgb.R'
     ],
