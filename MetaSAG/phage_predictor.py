@@ -133,7 +133,7 @@ class PhagePredictor:
                 class_name = "Temperate phage"
                 confidence = 1 - lytic_prob  # Confidence for temperate phage
             else:
-                class_name = "Lytic phage"
+                class_name = "Virulence phage"
                 confidence = lytic_prob  # Confidence for lytic phage
             
             result = {
@@ -177,14 +177,14 @@ class PhagePredictor:
             f.write(f"Prediction timestamp: {timestamp}\n")
             f.write(f"Total samples: {summary['Total samples']}\n")
             f.write(f"Number of temperate phages: {summary['Number of temperate phages']} ({summary['Proportion of temperate phages']*100:.2f}%)\n")
-            f.write(f"Number of lytic phages: {summary['Number of lytic phages']} ({summary['Proportion of lytic phages']*100:.2f}%)\n")
+            f.write(f"Number of virulence phages: {summary['Number of lytic phages']} ({summary['Proportion of lytic phages']*100:.2f}%)\n")
             f.write(f"Classification threshold: {summary['Threshold used']}\n")
             
             f.write("\n=== Detailed Prediction Results ===\n")
             for result in summary['Detailed results']:
                 f.write(f"\nSample {result['Sample index']}:\n")
                 f.write(f"  Predicted class: {result['Class name']}\n")
-                f.write(f"  Lytic probability: {result['Lytic probability']:.4f}\n")
+                f.write(f"  Virulence probability: {result['Lytic probability']:.4f}\n")
                 f.write(f"  Temperate probability: {result['Temperate probability']:.4f}\n")
                 f.write(f"  Confidence: {result['Confidence']:.4f}\n")
         
@@ -210,7 +210,7 @@ class PhagePredictor:
         std_prob = np.std(lytic_probs)
         plt.axvline(x=mean_prob, color='green', linestyle='-', linewidth=2, label=f'Mean ({mean_prob:.3f})')
         
-        plt.xlabel('Predicted probability of lytic phage', fontsize=12)
+        plt.xlabel('Predicted probability of virulence phage', fontsize=12)
         plt.ylabel('Number of samples', fontsize=12)
         plt.title('Predicted Probability Distribution', fontsize=14, fontweight='bold')
         plt.legend()
@@ -305,14 +305,14 @@ class PhagePredictor:
             f.write(f"Number of files: {len(results)}\n")
             f.write(f"Total samples: {total_samples}\n")
             f.write(f"Total temperate phages: {total_temperate} ({total_temperate/total_samples*100:.2f}%)\n")
-            f.write(f"Total lytic phages: {total_lytic} ({total_lytic/total_samples*100:.2f}%)\n")
+            f.write(f"Total virulence phages: {total_lytic} ({total_lytic/total_samples*100:.2f}%)\n")
             
             f.write("\n=== Detailed information for each file ===\n")
             for i, result in enumerate(results):
                 f.write(f"\nFile {i+1}: {result['File name']}\n")
                 f.write(f"  Number of samples: {result['Number of samples']}\n")
                 f.write(f"  Number of temperate phages: {result['Number of temperate phages']} ({result['Proportion of temperate phages']*100:.2f}%)\n")
-                f.write(f"  Number of lytic phages: {result['Number of lytic phages']} ({result['Proportion of lytic phages']*100:.2f}%)\n")
+                f.write(f"  Number of virulence phages: {result['Number of lytic phages']} ({result['Proportion of lytic phages']*100:.2f}%)\n")
         
         print(f"Batch prediction summary has been saved to: {summary_file}")
         
@@ -321,7 +321,7 @@ class PhagePredictor:
             plt.figure(figsize=(10, 6))
             plt.hist(probabilities, bins=50, alpha=0.7, color='steelblue', edgecolor='black')
             plt.axvline(x=0.5, color='red', linestyle='--', linewidth=2, label='Classification threshold (0.5)')
-            plt.xlabel('Predicted probability of lytic phage')
+            plt.xlabel('Predicted probability of virulence phage')
             plt.ylabel('Number of samples')
             plt.title('Batch Prediction Probability Distribution')
             plt.legend()
@@ -361,7 +361,7 @@ if __name__ == "__main__":
     print("="*50)
     print(f"Total samples: {summary['Total samples']}")
     print(f"Number of temperate phages: {summary['Number of temperate phages']} ({summary['Proportion of temperate phages']*100:.2f}%)")
-    print(f"Number of lytic phages: {summary['Number of lytic phages']} ({summary['Proportion of lytic phages']*100:.2f}%)")
+    print(f"Number of virulence phages: {summary['Number of lytic phages']} ({summary['Proportion of lytic phages']*100:.2f}%)")
     print(f"Classification threshold: {summary['Threshold used']}")
     
     # Save prediction results

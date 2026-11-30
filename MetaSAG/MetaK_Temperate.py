@@ -66,11 +66,11 @@ class PhageFeatureGenerator:
         # Load the feature file
         print(f"Loading temperate phage features from: {temperate_file}")
         temperate_features = np.load(temperate_file)
-        print(f"Loading lytic phage features from: {lytic_file}")
+        print(f"Loading virulence phage features from: {lytic_file}")
         lytic_features = np.load(lytic_file)
 
         print(f"Temperate phage features shape: {temperate_features.shape}")
-        print(f"Lytic phage features shape: {lytic_features.shape}")
+        print(f"Virulence phage features shape: {lytic_features.shape}")
 
         # Ensure consistency in feature dimensions
         assert temperate_features.shape[1] == lytic_features.shape[1], "Feature dimensions must match"
@@ -100,7 +100,7 @@ class PhageFeatureGenerator:
         print(f"Training samples: {len(self.train_features)}")
         print(f"Test samples: {len(self.test_features)}")
         print(f"Temperate samples in training: {np.sum(self.train_labels == 0)}")
-        print(f"Lytic samples in training: {np.sum(self.train_labels == 1)}")
+        print(f"Virulence samples in training: {np.sum(self.train_labels == 1)}")
 
     def sample(self, mode="train", batch_size=16):
         """Generate batch data"""
@@ -190,8 +190,9 @@ def build_argparser():
                         type=int, default=100000)
     parser.add_argument('--temperate-file', default='./temperate_features.npy',
                         help='File containing temperate phage features')
-    parser.add_argument('--lytic-file', default='./lytic_features.npy',
-                        help='File containing lytic phage features')
+    parser.add_argument('--virulence-file', dest='lytic_file', metavar='VIRULENCE_FILE',
+                        default='./virulence_features.npy',
+                        help='File containing virulence phage features')
     parser.add_argument('--train-ratio', default=0.8, type=float,
                         help='Ratio of data to use for training (default: %(default)s)')
     parser.add_argument('--save-dir', default='./ckpt/')
@@ -301,7 +302,9 @@ def train(model, data_generator, args):
         )
     ]
 
-    print(args)
+    display_args = {('virulence_file' if key == 'lytic_file' else key): value
+                    for key, value in vars(args).items()}
+    print(argparse.Namespace(**display_args))
     print("Training model...")
 
  
@@ -411,7 +414,7 @@ def plot_probability_distribution(probs, labels, log_dir, model_name):
 
     # Statistics of virulent bacteriophages
     lytic_counts, _ = np.histogram(lytic_probs, bins=bins)
-    print("\nProbability distribution of lytic phages:")
+    print("\nProbability distribution of virulence phages:")
     for i, (bin_label, count) in enumerate(zip(bin_labels, lytic_counts)):
         print(f"  {bin_label}: {count} samples ({count / len(lytic_probs) * 100:.2f}%)")
 
@@ -425,13 +428,13 @@ def plot_probability_distribution(probs, labels, log_dir, model_name):
     print(f"\nsummarize the information:")
     print(f"Total sample number: {len(probs)}")
     print(f"lysogenic phage: {len(temperate_probs)} ({len(temperate_probs) / len(probs) * 100:.2f}%)")
-    print(f"lytic phage: {len(lytic_probs)} ({len(lytic_probs) / len(probs) * 100:.2f}%)")
+    print(f"virulence phage: {len(lytic_probs)} ({len(lytic_probs) / len(probs) * 100:.2f}%)")
 
     
     plt.hist(temperate_probs, bins=50, alpha=0.7, label='lysogenic phage', color='blue')
-    plt.hist(lytic_probs, bins=50, alpha=0.7, label='lytic phage', color='red')
+    plt.hist(lytic_probs, bins=50, alpha=0.7, label='virulence phage', color='red')
 
-    plt.xlabel('Prediction probability (lytic)')
+    plt.xlabel('Prediction probability (virulence)')
     plt.ylabel('sample number')
     plt.title('Prediction probability distribution')
     plt.legend()
@@ -446,7 +449,7 @@ def plot_probability_distribution(probs, labels, log_dir, model_name):
         for i, (bin_label, count) in enumerate(zip(bin_labels, temperate_counts)):
             f.write(f"  {bin_label}: {count} samples ({count / len(temperate_probs) * 100:.2f}%)\n")
 
-        f.write("\nProbability distribution of lytic phages:\n")
+        f.write("\nProbability distribution of virulence phages:\n")
         for i, (bin_label, count) in enumerate(zip(bin_labels, lytic_counts)):
             f.write(f"  {bin_label}: {count} samples ({count / len(lytic_probs) * 100:.2f}%)\n")
 
@@ -457,7 +460,7 @@ def plot_probability_distribution(probs, labels, log_dir, model_name):
         f.write(f"\nsummarize the information:\n")
         f.write(f"Total sample number: {len(probs)}\n")
         f.write(f"lysogenic phage: {len(temperate_probs)} ({len(temperate_probs) / len(probs) * 100:.2f}%)\n")
-        f.write(f"lytic phage: {len(lytic_probs)} ({len(lytic_probs) / len(probs) * 100:.2f}%)\n")
+        f.write(f"virulence phage: {len(lytic_probs)} ({len(lytic_probs) / len(probs) * 100:.2f}%)\n")
 
     # 
     dist_save_path = os.path.join(log_dir,
