@@ -28,9 +28,9 @@ k_mer_union.py
 ## 4. Make predictions using MetaK_Temperate
 
 ```bash
-MetaK_Temperate.py --mode train --temperate-file temperate_phages_features.npy --lytic-file lytic_phages_features.npy
+MetaK_Temperate.py --mode train --temperate-file temperate_phages_features.npy --virulence-file virulence_phages_features.npy
 
-MetaK_Temperate.py --mode test --temperate-file ./temperate_features.npy --lytic-file ./lytic_features.npy
+MetaK_Temperate.py --mode test --temperate-file ./temperate_features.npy --virulence-file ./virulence_features.npy
 ```
 
 ## 5. pre-trained model
@@ -46,5 +46,5 @@ Download it, and then run `phage_predictor.py`
 - [`final_model.h5`](../Example_data/final_model.h5)
 
 ## Example Files
-1. [`example_Lytic.npy`](../Example_data/example_Lytic.npy)  
+1. [`example_Virulence.npy`](../Example_data/example_Virulence.npy)  
 2. [`example_temperate_feature.npy`](../Example_data/example_temperate_feature.npy)
